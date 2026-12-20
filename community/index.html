@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Wavely Community</title>
+  <meta name="claude:search" content="A community chat app with live channels and direct messages between signed-in members. Members post messages, reply, react with emoji and use voice typing; the owner moderates from an admin panel with a pinned notice, channel management and member verification. It looks like a modern dark-green messenger, similar to WhatsApp or Slack.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="app">
+  <nav class="rail">
+    <div class="rail-logo" title="Wavely Community"><i data-i="logo"></i></div>
+    <button class="rail-btn active" data-view="chats" title="Chats"><i data-i="chat"></i><span class="rail-badge" id="railUnread" hidden></span></button>
+    <button class="rail-btn" data-view="admin" id="adminRailBtn" title="Admin panel" hidden><i data-i="shield"></i></button>
+    <div class="rail-spacer"></div>
+    <button class="rail-btn" id="profileBtn" title="My profile"><i data-i="user"></i></button>
+  </nav>
+
+  <aside class="sidebar">
+    <section class="view active" id="view-chats">
+      <header class="side-head">
+        <h1>Community</h1>
+        <div class="head-actions">
+          <button class="icon-btn" id="newDmBtn" title="New direct message"><i data-i="edit"></i></button>
+          <button class="icon-btn" id="newChannelBtn" title="New channel (admin)" hidden><i data-i="plus"></i></button>
+        </div>
+      </header>
+      <div id="gate"></div>
+      <label class="search-box"><i data-i="search"></i><input id="roomSearch" placeholder="Search chats" autocomplete="off"></label>
+      <div class="chips" id="filters">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="unread">Unread</button>
+        <button class="chip" data-filter="channel">Channels</button>
+        <button class="chip" data-filter="dm">Direct</button>
+      </div>
+      <ul class="chat-list" id="roomList"><li class="empty">Connecting…</li></ul>
+      <div class="side-foot"><i data-i="shield"></i> Members sign in with Claude · moderated by the owner</div>
+    </section>
+    <section class="view" id="view-admin">
+      <header class="side-head"><h1>Admin</h1><div class="head-actions"><span class="role-badge"><i data-i="shield"></i> Owner</span></div></header>
+      <div class="scroll" id="adminBody"></div>
+    </section>
+  </aside>
+
+  <main class="main">
+    <div class="welcome" id="welcome">
+      <div class="w-art"><div class="w-orb"></div><div class="w-card c1"><span></span><span></span></div><div class="w-card c2"><span></span></div><div class="w-logo"><i data-i="logo"></i></div></div>
+      <h2>Wavely Community</h2>
+      <p>Live channels and direct messages for your community. Pick a chat on the left to start talking.</p>
+      <div class="pills"><span><i data-i="chat"></i> Live channels</span><span><i data-i="users"></i> Direct messages</span><span><i data-i="wave"></i> Voice typing</span><span><i data-i="shield"></i> Moderated</span></div>
+    </div>
+
+    <div class="chat wall-0" id="chat" hidden>
+      <header class="chat-head">
+        <button class="icon-btn back-btn" id="backBtn" title="Back"><i data-i="back"></i></button>
+        <div id="chatAvatar" class="chat-avatar"></div>
+        <div class="chat-meta"><h2 id="chatName"></h2><p id="chatSub"></p></div>
+        <div class="head-actions"><button class="icon-btn" id="chatMenuBtn" title="Menu"><i data-i="more"></i></button></div>
+      </header>
+      <div class="notice-bar" id="noticeBar" hidden></div>
+      <div class="messages" id="messages"></div>
+      <button class="scroll-down" id="scrollDown" hidden title="Scroll to bottom"><i data-i="chevdown"></i></button>
+      <footer class="composer">
+        <div class="emoji-panel" id="emojiPanel" hidden><div class="emoji-tabs" id="emojiTabs"></div><div class="emoji-grid" id="emojiGrid"></div></div>
+        <div class="reply-bar" id="replyBar" hidden><div class="quote" id="replyPreview"></div><button class="icon-btn" id="cancelReply" title="Cancel reply"><i data-i="close"></i></button></div>
+        <div class="readonly-bar" id="readonlyBar" hidden></div>
+        <div class="input-row" id="inputRow">
+          <button class="icon-btn" id="emojiBtn" title="Emoji"><i data-i="smile"></i></button>
+          <div class="input-field">
+            <textarea id="msgInput" rows="1" placeholder="Type a message" maxlength="2000"></textarea>
+            <button class="icon-btn vt-btn" id="dictBtn" title="Voice typing" hidden><i data-i="wave"></i></button>
+          </div>
+          <button class="send-btn is-send" id="sendBtn" title="Send"><span class="sb-send"><i data-i="send"></i></span></button>
+        </div>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<div class="modal" id="modal" hidden><div class="modal-card" id="modalCard"></div></div>
+<div class="ctx-menu" id="ctxMenu" hidden></div>
+<div class="toasts" id="toasts"></div>
+<script src="app.js"></script>
+</body>
+</html>
